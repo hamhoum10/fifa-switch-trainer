@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Switch Trainer – Defensive Cursor Drill</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark"></span>SWITCH<b>TRAINER</b></div>
+    <div id="padStatus" class="pad-status">
+      <span class="pad-dot"></span>
+      <span id="padLabel">No controller detected — press any button on it</span>
+    </div>
+  </header>
+
+  <main id="stage">
+    <canvas id="pitch"></canvas>
+
+    <div id="hud" class="hud hidden">
+      <div class="hud-item"><label>Round</label><span id="hudRound">1 / 20</span></div>
+      <div class="hud-item"><label>Last</label><span id="hudLast">—</span></div>
+      <div class="hud-item"><label>Average</label><span id="hudAvg">—</span></div>
+      <div class="hud-item"><label>Score</label><span id="hudScore">0</span></div>
+      <div class="timebar"><div id="timeFill"></div></div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <div id="flash" class="flash"></div>
+
+    <!-- MENU -->
+    <section id="menu" class="overlay">
+      <div class="panel">
+        <h1>Cursor Switch Drill</h1>
+        <p class="lead">A scene appears, you control the player with the <span class="c-cursor">blue arrow</span>.
+          Switch to the defender in the <span class="c-target">yellow ring</span> as fast as you can.</p>
+
+        <div class="grid">
+          <div class="card">
+            <h2>Controller</h2>
+            <div id="padCard" class="pad-card"></div>
+            <ul class="legend" id="legend"></ul>
+          </div>
+
+          <div class="card">
+            <h2>Drill settings</h2>
+            <div class="field">
+              <label for="setMethod">Switch method</label>
+              <select id="setMethod">
+                <option value="both">Both (L1/LB + right stick)</option>
+                <option value="rs">Right stick flick only</option>
+                <option value="l1">L1 / LB only</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="setTarget">Target player</label>
+              <select id="setTarget">
+                <option value="mixed">Mixed</option>
+                <option value="closest">Closest to the ball</option>
+                <option value="goalside">Goal-side of the ball</option>
+                <option value="random">Random defender</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="setDifficulty">Difficulty</label>
+              <select id="setDifficulty">
+                <option value="easy">Easy – 4 defenders, slow</option>
+                <option value="normal" selected>Normal – 6 defenders</option>
+                <option value="hard">Hard – 8 defenders, fast</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="setTime">Time limit</label>
+                <select id="setTime">
+                  <option value="1500">1.5 s</option>
+                  <option value="2500" selected>2.5 s</option>
+                  <option value="4000">4 s</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="setRounds">Rounds</label>
+                <select id="setRounds">
+                  <option value="10">10</option>
+                  <option value="20" selected>20</option>
+                  <option value="40">40</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="btnStart" class="btn primary">Start drill <kbd id="startKey">Space</kbd></button>
+          <div id="bestLine" class="best"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAUSE -->
+    <section id="pause" class="overlay hidden">
+      <div class="panel small">
+        <h1>Paused</h1>
+        <div class="actions col">
+          <button id="btnResume" class="btn primary">Resume <kbd class="k-pause">Esc</kbd></button>
+          <button id="btnQuit" class="btn">Quit to menu <kbd class="k-back">Backspace</kbd></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="results" class="overlay hidden">
+      <div class="panel">
+        <h1>Drill complete</h1>
+        <div id="newBest" class="new-best hidden">NEW BEST</div>
+        <div class="stats" id="stats"></div>
+        <h2 class="chart-title">Switch time per round <span>(ms — red = missed)</span></h2>
+        <div class="chart" id="chart"></div>
+        <div class="actions">
+          <button id="btnAgain" class="btn primary">Go again <kbd class="k-confirm">Space</kbd></button>
+          <button id="btnMenu" class="btn">Menu <kbd class="k-back">Backspace</kbd></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/controller.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
